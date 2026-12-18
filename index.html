@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fb"><title>과학실 물품 검색 · LAB INVENTORY</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+:root{--ink:#192334;--muted:#758196;--line:#e6eaf0;--blue:#3d68db;--blue2:#eef3ff;--bg:#f5f7fa;--green:#18865b;--red:#bb4b4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:980px;padding:0 24px;margin:auto}.top{height:82px;border-bottom:1px solid var(--line);background:#fff}.top .wrap{height:100%;display:flex;align-items:center;gap:13px}.admin-toggle{margin-left:auto}.login-panel{position:absolute;z-index:5;right:max(20px,calc((100vw - 930px)/2));top:70px;width:min(330px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 12px 32px #19233422}.login-panel form{display:grid;gap:10px}.login-panel input{border:1px solid var(--line);border-radius:9px;padding:10px}.login-panel .msg{margin:0}.admin-toggle{margin-left:auto}.login-panel{position:absolute;z-index:5;right:max(20px,calc((100vw - 930px)/2));top:70px;width:min(330px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 12px 32px #19233422}.login-panel form{display:grid;gap:10px}.login-panel input{border:1px solid var(--line);border-radius:9px;padding:10px}.login-panel .msg{margin:0}.logo{width:42px;height:42px;background:#edf2ff;color:var(--blue);border-radius:13px;display:grid;place-items:center}.brand{font-size:17px;font-weight:700;letter-spacing:-.4px}.subbrand{font-size:10px;color:#8993a4;font-weight:700;letter-spacing:1.7px;margin-top:3px}.main{padding:61px 0 72px}.intro{text-align:center;margin-bottom:27px}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:700;color:var(--blue);text-transform:uppercase}.intro h1{font-size:34px;letter-spacing:-1.6px;margin:11px 0 8px}.intro p{color:var(--muted);font-size:14px;margin:0}.searchbox{background:#fff;border:1px solid var(--line);padding:9px;border-radius:18px;display:flex;gap:8px;box-shadow:0 9px 28px #25334b0a}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px 14px;font-size:16px}.searchbox input::placeholder{color:#a2abba}.primary{border:0;background:var(--blue);color:#fff;padding:0 23px;border-radius:12px;font-weight:600}.primary:hover{background:#315ac6}.results-head{display:flex;align-items:center;justify-content:space-between;margin:28px 2px 12px}.results-head h2{font-size:15px;margin:0}.count{font-size:12px;color:var(--muted)}.cards{display:grid;gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}.chemical{font-size:17px;font-weight:700}.category{font-size:12px;color:var(--muted);margin-top:5px}.details{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#f3f5f8;color:#46536a;padding:7px 11px;border-radius:9px;font-size:12px;white-space:nowrap}.pill.loc{background:var(--blue2);color:#315ac6;font-weight:600}.empty{background:#fff;border:1px dashed #d9dfe8;color:var(--muted);border-radius:15px;text-align:center;padding:36px 16px;font-size:14px}.empty svg{display:block;margin:0 auto 12px;color:#a8b1bf}.section{margin-top:57px}.section-title{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}.section-title h2{font-size:18px;margin:0 0 4px;letter-spacing:-.5px}.section-title p{font-size:12px;color:var(--muted);margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px}.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.drop{border:1px dashed #ccd4e0;border-radius:13px;background:#fafbfc;padding:24px;display:flex;align-items:center;gap:15px}.uploadicon{width:44px;height:44px;flex:none;border-radius:12px;background:#edf2ff;color:var(--blue);display:grid;place-items:center}.drop strong{font-size:14px}.drop p{color:var(--muted);font-size:12px;margin:5px 0 0}#cabinetDefault{display:none}.filebtn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:600;font-size:12px;white-space:nowrap}.hint{font-size:12px;color:var(--muted);line-height:1.7;margin:13px 2px 0}.hidden{display:none!important}.msg{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.6}.msg.error{background:#fff2f1;color:#a73737}.msg.good{background:#effaf5;color:#16744e}.preview{margin-top:16px}.previewtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.filename{font-size:13px;font-weight:700}.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}.field:has([data-field="cabinet"]){display:none}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field select,.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;font-size:12px;color:var(--ink)}.subhead{font-size:13px;font-weight:700;margin:18px 0 9px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:270px}table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #edf0f4}th{background:#f7f8fa;color:#627087;position:sticky;top:0}tr:last-child td{border-bottom:0}.tag{font-size:10px;border-radius:6px;padding:4px 7px;background:#eef2f7}.tag.add{color:#17744e;background:#eaf7f0}.tag.change{color:#315ac6;background:#eef3ff}.tag.del{color:#a73737;background:#fff0ef}.excluded{color:#a73737}.actions{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}.checkline{font-size:12px;color:#596579;margin-right:auto;display:flex;align-items:center;gap:7px}.secondary{border:1px solid var(--line);background:#fff;color:#526076;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:600}.apply{border:0;background:var(--blue);color:white;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:600}.history{margin-top:15px;border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.history button{font-size:11px}.foot{text-align:center;color:#9aa3b1;font-size:11px;margin-top:37px}@media(max-width:600px){.wrap{padding:0 16px}.main{padding-top:43px}.intro h1{font-size:28px}.searchbox{border-radius:14px}.searchbox input{padding:10px 8px;font-size:14px}.primary{padding:0 16px}.card{align-items:flex-start;flex-direction:column;padding:16px}.details{justify-content:flex-start}.section{margin-top:43px}.panel{padding:15px}.upload-grid{grid-template-columns:1fr}.drop{padding:17px;flex-wrap:wrap}.filebtn{margin-left:59px}.history{align-items:flex-start;flex-direction:column}}
+</style>
+<style>
+/* Tablet and touch-friendly layouts */
+@media (max-width: 820px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .main { padding-top: 48px; }
+  .intro h1 { font-size: clamp(27px, 4vw, 34px); }
+  .upload-grid { grid-template-columns: 1fr 1fr; }
+  .drop { padding: 18px; gap: 12px; }
+}
+@media (max-width: 680px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .top { height: 70px; }
+  .logo { width: 38px; height: 38px; }
+  .main { padding-top: 38px; padding-bottom: 48px; }
+  .intro { margin-bottom: 22px; }
+  .intro h1 { font-size: clamp(25px, 7vw, 30px); line-height: 1.3; }
+  .intro p { font-size: 13px; line-height: 1.6; }
+  .searchbox { gap: 6px; padding: 7px; border-radius: 14px; }
+  .searchbox input { min-width: 0; padding: 10px 9px; font-size: 16px; }
+  .searchbox .primary { min-height: 44px; padding: 0 16px; }
+  .results-head { margin-top: 23px; }
+  .card { align-items: flex-start; flex-direction: column; padding: 16px; }
+  .details { justify-content: flex-start; }
+  .pill { white-space: normal; }
+  .section { margin-top: 40px; }
+  .section-title { align-items: flex-start; }
+  .section-title h2 { font-size: 17px; }
+  .section-title p { line-height: 1.6; }
+  .panel { padding: 14px; border-radius: 14px; }
+  .upload-grid { grid-template-columns: 1fr; gap: 9px; }
+  .drop { min-width: 0; padding: 15px; gap: 10px; }
+  .drop strong { font-size: 13px; }
+  .filebtn { min-height: 42px; margin-left: auto; padding: 9px 11px; }
+  .hint { line-height: 1.65; }
+  .mapgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .field select, .field input { min-width: 0; min-height: 42px; }
+  .tablewrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .actions { align-items: stretch; gap: 8px; }
+  .actions button { min-height: 42px; }
+  .checkline { width: 100%; margin: 0; }
+  .history { align-items: flex-start; flex-direction: column; line-height: 1.6; }
+}
+@media (max-width: 380px) {
+  .mapgrid { grid-template-columns: 1fr; }
+  .drop { align-items: flex-start; flex-wrap: wrap; }
+  .filebtn { margin-left: 0; }
+  .intro h1 { font-size: 25px; }
+}
+</style>
+</head>
+<body><header class="top"><div class="wrap"><div class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7 16h10M9 13h6"/></svg></div><div><div class="brand">과학실 물품 검색</div><div class="subbrand">LAB INVENTORY</div></div></div></header>
+<main class="wrap main"><div class="intro"><div class="eyebrow">LAB INVENTORY</div><h1>과학실 물품을 빠르게 찾아보세요</h1><p>물품명을 입력하면 시트와 위치 정보를 함께 검색합니다.</p></div>
+<form id="searchForm" class="searchbox"><input id="query" type="search" placeholder="물품명을 입력하세요" autocomplete="off" aria-label="물품명 검색"><button class="primary" type="submit">검색</button></form><div class="results-head"><h2 id="resultTitle">검색 결과</h2><span id="resultCount" class="count"></span></div><div id="results" class="cards"><div class="empty">물품명을 검색해 보세요.</div></div>
+<section class="section"><div class="section-title"><div><h2>엑셀 데이터 관리</h2><p>현재 형식의 엑셀 통합 문서를 미리 확인한 뒤 전체 데이터를 갱신합니다.</p></div></div><div class="panel"><div class="drop"><div class="uploadicon">⇧</div><div><strong>과학실 물품 엑셀 파일</strong><p>.xlsx / .xls · 모든 시트를 불러옵니다</p></div><input id="workbookFile" class="hidden" type="file" accept=".xlsx,.xls"><button id="chooseFile" class="filebtn" type="button">파일 선택</button></div><p class="hint">첨부된 원본 엑셀을 초기 데이터로 사용합니다. 빈 셀과 중복 행을 유지하며, 같은 형식의 통합 문서를 업로드해 갱신할 수 있습니다.</p><div id="uploadMsg" class="msg hidden"></div><div id="preview" class="preview hidden"></div><div id="history" class="history hidden"></div></div></section><div class="foot">과학실 물품 검색</div></main>
+<script src="inventory-data.js"></script><script src="local-app.js"></script></body></html>
